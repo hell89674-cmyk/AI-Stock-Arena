@@ -247,6 +247,18 @@ class FastTests(unittest.TestCase):
             "checks": [{"symbol": C, "wake": True}],
         }
         self.assertEqual(corrections.assess(original, s, {C}), [])
+        old = corrections.summarize(
+            [{"symbol": C, "kind": "wake", "source": "结构化核对", "error": True}]
+        )
+        self.assertEqual(
+            (
+                old["checked"],
+                old["legacy_checked"],
+                old["legacy_conflicts"],
+                old["cases"],
+            ),
+            (0, 1, 1, []),
+        )
         s["fast"]["wakes"][C] = [{"type": "price_above", "value": 1000}]
         explicit = {
             "summary": original["summary"],

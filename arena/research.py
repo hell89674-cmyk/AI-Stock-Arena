@@ -303,6 +303,17 @@ def execute(fn, s, allowed):
                     > 180
                 ):
                     return audit | {"error": "资金估算超过3分钟，已跳过"}
+                prior = db.execute(
+                    """SELECT seen,json_extract(body,'$.net') FROM facts
+                    WHERE code=? AND kind='flow' AND item='flow' AND seen<? AND seen>=? AND available<=?
+                    ORDER BY seen DESC LIMIT 1""",
+                    (c, result["seen"], at[:10], at),
+                ).fetchone()
+                if prior and prior[1] is not None and result.get("net") is not None:
+                    result.update(
+                        previous_seen=prior[0],
+                        net_change_yuan=round(result["net"] - prior[1], 2),
+                    )
     if not result:
         return audit | {"error": "截至本轮尚无可见记录，可能未披露或未同步"}
     return audit | {"result": result}

@@ -27,6 +27,7 @@ from . import (
     sentiment,
     signals,
     strategy,
+    tool_batch,
     wide,
 )
 from .engine import MODELS, POSITION_LIMIT, Order, snapshot_prices
@@ -769,10 +770,10 @@ def final_request(body, evidence, failures=()):
     }
 
 
-def continuation(body, message, results, code, probe):
+def continuation(body, message, results, probe):
     # Only the in-memory tool conversation carries reasoning_content.
     messages = [*body["messages"], message, *results]
-    note = f"本轮查询结果见工具回复（{code}），可换股或翻页，失败及未执行均不可作证。最新价看quotes，仓位、盈亏和可卖量以持仓核算为准。首分钟仅指09:31结束的K线。返回summary、watch、orders，摘要限120字。"
+    note = "按调用编号核对各工具回复，reused_from指向原轮次和序号。可换股或翻页，失败及未执行均不可作证。最新价看quotes，仓位、盈亏和可卖量以持仓核算为准。首分钟仅指09:31结束的K线。返回summary、watch、orders，摘要限120字。"
     messages[0] = messages[0] | {"content": messages[0]["content"] + note}
     return body | {
         "messages": messages,
@@ -838,39 +839,6 @@ def output_problem(choice):
     return None
 
 
-def tool_owner(name):
-    for module, category in (
-        (strategy, "strategy"),
-        (research, "research"),
-        (portfolio, "account"),
-    ):
-        if name in module.DESCRIPTIONS:
-            return module, category
-    return market_tools, "market"
-
-
-def tool_issue(fn, turn, index, cutoff, message):
-    try:
-        args = json.loads(fn.get("arguments", ""))
-    except (TypeError, ValueError):
-        args = {}
-    symbols = []
-    if isinstance(args, dict):
-        for field in ("symbol", "symbols", "code", "codes"):
-            value = args.get(field)
-            for code in value if isinstance(value, list) else [value]:
-                if isinstance(code, str) and code.isdigit() and len(code) == 6:
-                    symbols.append(code)
-    return {
-        "name": str(fn.get("name", ""))[:48],
-        "turn": turn,
-        "index": index,
-        "symbols": symbols[:4],
-        "asof": cutoff.isoformat(),
-        "error": message,
-    }
-
-
 async def consult(
     key,
     body,
@@ -887,9 +855,9 @@ async def consult(
     send = send_followup or followup
     event = snapshot.get("event") if not probe else None
     original = body
-    evidence = []
-    failures = []
     registered = {tool["function"]["name"] for tool in body["tools"]}
+    batch = tool_batch.Batch(registered, snapshot, allowed, cutoff, probe)
+    evidence, failures = batch.evidence, batch.failures
     for turn in range(1, kline.MAX_ROUNDS + 1):
         choice = answer["choices"][0]
         problem = output_problem(choice)
@@ -913,59 +881,21 @@ async def consult(
         calls = message["tool_calls"]
         if not isinstance(calls, list) or not 1 <= len(calls) <= 8:
             raise ValueError
-        results = []
-        for i, call in enumerate(calls):
-            cid = call["id"]
-            if not isinstance(cid, str) or not cid:
-                raise ValueError
-            fn = call["function"]
-            if i:
-                data = {"error": "并列请求未处理，每轮只执行第一项"}
-            elif fn.get("name") not in registered or (
-                probe and fn.get("name") != "get_kline"
-            ):
-                data = {"error": "本轮未提供该工具"}
-            elif fn["name"] != "get_kline":
-                toolset, category = tool_owner(call["function"]["name"])
-                data = toolset.execute(call["function"], snapshot, allowed)
-                record = {k: v for k, v in data.items() if k != "result"}
-                if data["name"] == "validate_order" and "result" in data:
-                    record["check"] = data["result"].get("error", "通过")
-                usage.setdefault(category + "_queries", []).append(record)
-                if "result" in data:
-                    evidence.append(data)
-            else:
-                data = kline.execute(call, allowed, cutoff, probe)
-                if "symbol" in data:
-                    evidence.append(data)
-                usage.setdefault("kline_queries", []).append(kline.audit(data))
-            if i == 0:
-                primary = data.get("name", fn.get("name"))
-            if "error" in data:
-                issue = tool_issue(fn, turn, i + 1, cutoff, data["error"])
-                failures.append(issue)
-                usage["tool_failures"] = failures
-                data = issue
-            results.append(
-                {"role": "tool", "tool_call_id": cid, "content": kline.encode(data)}
-            )
+        results = await batch.run(calls, turn, usage)
+        primary = usage["tool_batches"][-1]["items"][0]["name"]
         if not probe and turn == kline.MAX_ROUNDS:
             body = final_request(original, evidence, failures)
         else:
-            body = continuation(
-                body,
-                message,
-                results,
-                evidence[-1].get("symbol", "市场数据") if evidence else "无数据",
-                probe,
-            )
+            body = continuation(body, message, results, probe)
         answer, error = await send(
             key,
             body,
             turn,
             stamp,
             probe,
-            "策略续答"
+            "并行工具续答"
+            if len(calls) > 1
+            else "策略续答"
             if primary in strategy.DESCRIPTIONS
             else "研究续答"
             if primary in research.DESCRIPTIONS

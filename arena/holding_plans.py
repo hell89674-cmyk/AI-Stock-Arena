@@ -13,7 +13,7 @@ PROMPT = (
     "条件对象含price_gte或price_lte(整数分)、volume_ratio_gte或volume_ratio_lte"
     "(近5分钟量/此前5分钟量，倍)，至少一项，同时满足。"
     "持仓计划提示仅供复核，非授权。修订优先于原买入计划。到期请复核，修改已有持仓计划用plan_updates数组，每项含symbol、reason和完整strategy，"
-    "reason限60字，可选deviation限60字。同股勿同时下单。复核不下单，自动卖出只看自动卖出列表。"
+    "修订reason建议60字内，可选deviation限60字。同股勿同时下单。复核不下单，自动卖出只看自动卖出列表。"
 )
 
 
@@ -65,7 +65,7 @@ class RevisedStrategy(Strategy):
 class Revision(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     symbol: str = Field(pattern=r"^[0-9]{6}$")
-    reason: str = Field(min_length=1, max_length=60)
+    reason: str = Field(min_length=1)
     deviation: str | None = Field(default=None, min_length=1, max_length=60)
     strategy: RevisedStrategy
 
@@ -255,7 +255,11 @@ def reminders(snapshot):
                     "复核时间": plan.get("review_at"),
                 }
                 if revised:
-                    notes[code].update(修订原因=current["reason"], 最新计划=plan)
+                    reason = current["reason"]
+                    notes[code].update(
+                        修订原因=reason if len(reason) <= 120 else reason[:119] + "…",
+                        最新计划=plan,
+                    )
                     if current.get("deviation"):
                         notes[code]["偏离原因"] = current["deviation"]
     return notes

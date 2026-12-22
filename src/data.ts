@@ -142,10 +142,17 @@ export type AIStatus = {
     tool_attempts: number;
     failed: number;
     unprocessed: number;
+    batch_count: number;
+    cache_hits: number;
+    compacted: number;
+    raw_bytes: number;
+    result_bytes: number;
     cost_units: number;
     unmetered: number;
   };
   corrections?: {
+    legacy_checked: number;
+    legacy_conflicts: number;
     checked: number;
     errors: number;
     repeats: number;
@@ -213,6 +220,18 @@ export type AIStatus = {
         index: number;
         asof: string;
         error: string;
+      }[];
+      tool_batches?: {
+        turn: number;
+        elapsed_ms: number;
+        items: {
+          index: number;
+          name: string;
+          cached: boolean;
+          failed?: boolean;
+          compact?: boolean;
+          bytes: number;
+        }[];
       }[];
       checks?: FactCheck[];
       layers?: MemoryLayers;

@@ -12,7 +12,7 @@ DESCRIPTIONS = {
     "get_portfolio_risk": "当日盈亏、日内回撤、仓位与行业集中度，金额分，比例%",
     "validate_order": "按快照预检一笔委托，无下单，下一分钟须复核",
     "estimate_trade_cost": "费用、滑点、做T反向保本成交价，单位分",
-    "get_trade_history": "本账户委托、实成股数、费用及已实现盈亏，最近10笔。day可填YYYY-MM-DD",
+    "get_trade_history": "本账户委托、实成股数、费用及已实现盈亏，最近5笔。day可填YYYY-MM-DD",
     "get_daily_review": "查询已完成复盘，最近3日，day可填YYYY-MM-DD",
 }
 MODEL = "DeepSeek"

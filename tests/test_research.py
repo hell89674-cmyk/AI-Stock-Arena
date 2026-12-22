@@ -99,6 +99,20 @@ class Research(unittest.TestCase):
             self.assertIn("error", self.query("compare_stocks", symbols=bad))
         self.assertIn("error", self.query("get_news", symbol=A, asof="2099-01-01"))
 
+    def test_flow_change_only_uses_visible_same_day_samples(self):
+        self.save("flow", "flow", net=12)
+        self.at("21T10:00")
+        self.save("flow", "flow", net=20)
+        self.assertNotIn("previous_seen", self.query("get_money_flow")["result"])
+        self.at("21T10:01")
+        self.save("flow", "flow", net=9)
+        self.at("21T10:02")
+        self.save("flow", "flow", net=80)
+        self.at("21T10:01")
+        data = self.query("get_money_flow")["result"]
+        self.assertEqual(data["net_change_yuan"], -11)
+        self.assertTrue(data["previous_seen"].startswith("2026-12-21T10:00"))
+
     def test_flow_expiry_and_news(self):
         self.save("flow", "flow", net=0)
         self.assertEqual(self.query("get_money_flow")["result"]["net"], 0)

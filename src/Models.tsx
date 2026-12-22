@@ -290,7 +290,7 @@ function Quality({ ai }: { ai: AIStatus }) {
           未生效 / 已处理动作<b>{fraction(q.skipped, q.processed)}</b>
         </div>
         <div>
-          工具失败 / 查询<b>{fraction(q.failed, q.tool_attempts)}</b>
+          工具失败 / 实际查询<b>{fraction(q.failed, q.tool_attempts)}</b>
         </div>
         <div>
           决策耗时中位数<b>{q.latency ? q.latency.median.toFixed(1) + " 秒" : "样本不足"}</b>
@@ -307,6 +307,12 @@ function Quality({ ai }: { ai: AIStatus }) {
             {reason} · {n} 项
           </div>
         ))}
+        {!!q.batch_count && (
+          <div>
+            工具查询 {q.batch_count} 批 · 复用 {q.cache_hits} 项 · 精简 {q.compacted} 项 ·
+            非重复结果 {count(q.raw_bytes)} → {count(q.result_bytes)} 字节
+          </div>
+        )}
         {q.tokens && (
           <div>
             每轮输入 tokens · 中位 {count(q.tokens.median)} · P95 {count(q.tokens.p95)} · 最大{" "}
@@ -322,6 +328,12 @@ function Quality({ ai }: { ai: AIStatus }) {
           累计核对冲突 {fraction(audit.errors, audit.checked)} · 下次核对仍有冲突{" "}
           {fraction(audit.repeats, audit.opportunities)}
         </div>
+        {!!audit.legacy_checked && (
+          <div className="muted">
+            旧版 wake 字段有歧义，{audit.legacy_checked} 项中有 {audit.legacy_conflicts}{" "}
+            项冲突。保留原记录，单独展示，不计入纠错统计或后续提醒。
+          </div>
+        )}
         {audit.cases.map((c, i) => (
           <div key={i}>
             {stamp(c.asof)} · {c.symbol} · {conflict(c)} · {c.correction} ·{" "}
@@ -502,6 +514,21 @@ export function DecisionLog({ ai, stocks }: { ai: AIStatus; stocks: Record<strin
                 </details>
               ),
             )}
+            {r.usage.tool_batches?.map((batch) => (
+              <details className="toolQuery" key={batch.turn}>
+                <summary>
+                  第 {batch.turn} 轮工具 · {batch.items.length} 项 · 复用{" "}
+                  {batch.items.filter((x) => x.cached).length} 项 · {batch.elapsed_ms} ms
+                </summary>
+                {batch.items.map((x) => (
+                  <div className="muted" key={x.index}>
+                    {x.index}. {x.name} ·{" "}
+                    {x.failed ? "失败" : x.cached ? "复用" : x.compact ? "已精简" : "已返回"} ·{" "}
+                    {count(x.bytes)} 字节
+                  </div>
+                ))}
+              </details>
+            ))}
             {r.usage.tool_failures?.map((issue, i) => (
               <div key={i}>
                 第 {issue.turn} 轮第 {issue.index} 项 · {issue.name} {issue.symbols.join("、")} ·

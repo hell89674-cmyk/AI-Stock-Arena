@@ -92,7 +92,14 @@ def summarize(items):
     cases = []
     pending = {}
     repeats = opportunities = errors = total = 0
+    legacy_checked = legacy_conflicts = 0
     for check in items:
+        # The original "wake" field conflated a triggered notification with a fill.
+        # Preserve the observation but never train on this ambiguous label.
+        if check["kind"] == "wake" and check["source"] == "结构化核对":
+            legacy_checked += 1
+            legacy_conflicts += int(check["error"])
+            continue
         key = (check["symbol"], check["kind"])
         total += 1
         if key in pending and pending[key]["received"] < check["asof"]:
@@ -106,6 +113,8 @@ def summarize(items):
             pending[key] = case
     return {
         "checked": total,
+        "legacy_checked": legacy_checked,
+        "legacy_conflicts": legacy_conflicts,
         "errors": errors,
         "opportunities": opportunities,
         "repeats": repeats,

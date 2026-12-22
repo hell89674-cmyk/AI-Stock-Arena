@@ -232,6 +232,23 @@ class HoldingPlans(unittest.TestCase):
         self.assertNotIn(UPDATE["reason"], str(review_data(ft.DAY)))
         self.assertIn(UPDATE["reason"], str(review_data(ft.NEXT)))
 
+    def test_long_revision_preserves_original_but_limits_reminder(self):
+        self.f.buy()
+        s = self.f.minute(at("09:32:08"), 6000)
+        reason = "观察最新量价，暂不调整仓位。" * 14
+        with self.assertRaises(ValueError):
+            ai.parse(revise(UPDATE | {"reason": "  "}), {C}, s)
+        with self.assertRaises(ValueError):
+            ai.parse(ft.reply([ft.BUY | {"reason": reason}]), {C}, s)
+        self.assertEqual(
+            self.f.send(s, revise(UPDATE | {"reason": reason}))[0], "提出计划调整"
+        )
+        self.f.quick(at("09:32:15"), 6200)
+        fresh = self.f.minute(at("09:34:08"), 6700)
+        self.assertEqual(view(fresh["stamp"])[0]["current"]["reason"], reason)
+        self.assertEqual(hp.reminders(fresh)[C]["修订原因"], reason[:119] + "…")
+        self.assertFalse(fresh["fast"]["rules"])
+
     def test_revision_deviation_reaches_history_and_next_decision_only(self):
         self.f.buy()
         s = self.f.minute(at("09:32:08"), 6000)

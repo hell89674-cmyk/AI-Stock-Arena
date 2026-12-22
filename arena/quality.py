@@ -29,6 +29,7 @@ def summarize(log, day):
     skipped = Counter()
     actions = observed = held = rows = sent = 0
     attempts = failed = unprocessed = units = unmetered = 0
+    batches = reused = reduced = before = after = 0
     for r in primary:
         usage = r["usage"]
         if r["received"]:
@@ -44,17 +45,31 @@ def summarize(log, day):
         if usage.get("pool_coverage"):
             rows += usage["quote_count"]
             sent += len(usage["technical_codes"])
-        attempts += sum(
-            len(usage.get(k + "_queries", []))
-            for k in ("kline", "strategy", "account", "research", "market")
-        )
-        for issue in usage.get("tool_failures", []):
-            if issue["index"] > 1:
-                unprocessed += 1
-            else:
-                failed += 1
-                if issue["error"] == "本轮未提供该工具":
-                    attempts += 1
+        if "tool_batches" in usage:
+            for batch in usage["tool_batches"]:
+                batches += 1
+                for item in batch["items"]:
+                    if item["cached"]:
+                        reused += 1
+                    else:
+                        attempts += 1
+                        failed += int(item.get("failed", False))
+                        reduced += int(item.get("compact", False))
+                        before += item["raw_bytes"]
+                        after += item["bytes"]
+        else:
+            # Legacy calls logged secondary tools as unprocessed, not failed.
+            attempts += sum(
+                len(usage.get(k + "_queries", []))
+                for k in ("kline", "strategy", "account", "research", "market")
+            )
+            for issue in usage.get("tool_failures", []):
+                if issue["index"] > 1:
+                    unprocessed += 1
+                else:
+                    failed += 1
+                    if issue["error"] == "本轮未提供该工具":
+                        attempts += 1
         round_calls = [r] + [
             calls[p + r["ref"]] for p in ("kline1_", "kline2_") if p + r["ref"] in calls
         ]
@@ -93,6 +108,11 @@ def summarize(log, day):
         "tool_attempts": attempts,
         "failed": failed,
         "unprocessed": unprocessed,
+        "batch_count": batches,
+        "cache_hits": reused,
+        "compacted": reduced,
+        "raw_bytes": before,
+        "result_bytes": after,
         "cost_units": units,
         "unmetered": unmetered,
     }

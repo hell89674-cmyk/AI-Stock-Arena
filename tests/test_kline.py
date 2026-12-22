@@ -150,7 +150,7 @@ class KlineTest(unittest.TestCase):
                     self.assertIn("剩余空间0.59%净值，市值14425.00元", mark)
                 for follow in [
                     ai.final_request(body, []),
-                    ai.continuation(body, {}, [], code, False),
+                    ai.continuation(body, {}, [], False),
                 ]:
                     sent = json.loads(follow["messages"][1]["content"])
                     self.assertEqual(sent["持仓核算"][code], mark)
@@ -289,6 +289,41 @@ class KlineTest(unittest.TestCase):
         with ledger.database("live") as db:
             self.assertEqual(ai.report(db, DAY)[2], [])
 
+    def test_batch_dedup_and_final_evidence(self):
+        candles.store("600036", 1, self.minute, AT)
+        multiple = response(call()).json()
+        multiple["choices"][0]["message"]["tool_calls"].extend(
+            [
+                call("600036") | {"id": "second"},
+                call(period="5m", offset=0, limit=20) | {"id": "repeat"},
+            ]
+        )
+        self.post.side_effect = [
+            httpx.Response(
+                200,
+                request=httpx.Request("POST", ai.ENDPOINT["DeepSeek"]),
+                json=multiple,
+            ),
+            response(call("600036")),
+            response(),
+        ]
+        with patch.object(kline, "get_kline", wraps=kline.get_kline) as read:
+            self.ask()
+        self.assertEqual(read.call_count, 2)
+        self.assertEqual(self.post.call_count, 3)
+        msgs = self.post.call_args_list[1].kwargs["json"]["messages"][-3:]
+        self.assertEqual(
+            [m["tool_call_id"] for m in msgs], ["id-1", "second", "repeat"]
+        )
+        self.assertEqual(json.loads(msgs[0]["content"])["request"]["period"], "5m")
+        self.assertEqual(
+            json.loads(msgs[2]["content"])["reused_from"], {"turn": 1, "index": 1}
+        )
+        final = self.post.call_args.kwargs["json"]
+        evidence = json.loads(final["messages"][-1]["content"])["kline_data"]
+        self.assertEqual([r["symbol"] for r in evidence], [CODE, "600036"])
+        self.assertNotIn("private-test", json.dumps(final))
+
     def test_two_stocks_and_parallel_rejections_keep_original_cutoff(self):
         candles.store("600036", 1, self.minute, AT)
         multiple = response(call("600036")).json()
@@ -312,7 +347,7 @@ class KlineTest(unittest.TestCase):
             (issue["turn"], issue["index"], issue["symbols"], issue["asof"]),
             (2, 2, ["600999"], AT.isoformat()),
         )
-        self.assertIn("未处理", issue["error"])
+        self.assertIn("范围", issue["error"])
         self.assertEqual(self.post.call_count, 3)
 
     def test_outside_pool_is_unavailable_in_final_answer(self):
