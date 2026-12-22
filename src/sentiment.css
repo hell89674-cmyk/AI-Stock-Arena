@@ -1,0 +1,648 @@
+.pulse {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  --quiet: #6d7790;
+}
+.pulse .row {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pulse .muted,
+.pulseCaption,
+.pulseMeta,
+.pulseIndices {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.pulseMeta,
+.pulseIndices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.pulseMeta strong {
+  color: #5539c7;
+  background: #eae6fe;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+.pulseMeta b,
+.pulseIndices b,
+.readout b {
+  color: #242d46;
+}
+.pulseMeta span:last-child,
+.pulseIndices span {
+  margin-left: auto;
+}
+.pulseGrid {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.8fr) minmax(0, 1.45fr);
+  gap: 18px;
+}
+.pulseGrid.reverse {
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.8fr);
+}
+.pulseGauge {
+  display: flex;
+  align-items: center;
+  gap: 10%;
+  margin: 22px 3%;
+}
+.pulseCounts {
+  flex: 1;
+}
+.pulseCounts div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--quiet);
+  margin: 8px 0;
+}
+.pulseCounts b {
+  font-size: 21px;
+}
+.dial {
+  width: 47%;
+  max-width: 170px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+}
+.dial div {
+  border-radius: 100%;
+  width: 84%;
+  height: 84%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.dial strong {
+  font-size: clamp(22px, 2.3vw, 32px);
+  letter-spacing: -1px;
+  color: #181e38;
+}
+.pulseMetrics,
+.pulseLimits {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.pulseMetrics {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.pulseMetrics div,
+.pulseLimits button {
+  flex: 1;
+  display: block;
+}
+.pulseMetrics div + div,
+.pulseLimits button + button {
+  border-left: 1px solid var(--line);
+}
+.pulseMetrics strong,
+.pulseLimits strong {
+  display: block;
+  font-size: 18px;
+  color: #192039;
+  margin-top: 4px;
+}
+.readout {
+  margin: 12px 0 19px;
+  display: flex;
+  gap: 6px 15px;
+  min-height: 23px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.readout strong {
+  color: var(--brand);
+  font-size: 17px;
+}
+.pulsePlot {
+  position: relative;
+  height: 158px;
+  margin: 0 8px 40px 38px;
+}
+.pulsePlot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: crosshair;
+}
+.pulsePlot > small {
+  position: absolute;
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+  color: var(--quiet);
+}
+.pulsePlot > div {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px -8px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.pulseCaption {
+  margin-top: 9px;
+}
+.pulseIndices {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 23px;
+}
+.pulseIndices button {
+  color: #425074;
+}
+.pulseIndices button:hover,
+.pulseLink {
+  color: var(--brand);
+}
+.pulseLimits {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+.pulseLimits strong {
+  font-size: 25px;
+}
+.pulseLimits button:disabled,
+.histogram button:disabled {
+  opacity: 1;
+}
+.histogram {
+  display: flex;
+  align-items: flex-end;
+  height: 176px;
+  gap: 2px;
+}
+.histogram button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 4px;
+}
+.histogram button:hover:not(:disabled) {
+  background: #f6f6fa;
+  border-radius: 6px;
+}
+.histogram button div {
+  width: 67%;
+  max-width: 36px;
+  min-height: 2px;
+  background: currentColor;
+  border-radius: 4px 4px 0 0;
+  opacity: 0.86;
+}
+.histogram button:nth-child(6) div {
+  background: #aeb6c8;
+}
+.histogram small {
+  font-size: 11px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.sectorTiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.sectorTiles button {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px;
+  border-radius: 8px;
+  text-align: left;
+}
+.sectorTiles button:hover {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+.sectorTiles b {
+  width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 13px;
+}
+.sectorTiles strong {
+  font-size: 19px;
+}
+.sectorTiles span {
+  font-size: 12px;
+  color: #46516a;
+}
+.pulseRank {
+  scroll-margin-top: 14px;
+}
+.pulseRank label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.pulseRank input {
+  border: none;
+  outline-color: var(--brand);
+  width: 155px;
+}
+.rankSort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 19px 0;
+}
+.rankSort button {
+  padding: 5px 11px;
+  border-radius: 7px;
+}
+.rankSort [aria-pressed="true"] {
+  color: var(--brand);
+  background: #efeaff;
+  font-weight: 600;
+}
+.rankSort span {
+  margin-left: auto;
+}
+.pulseRank th,
+.pulseRank td {
+  padding: 9px 12px;
+}
+.pulseRank td:nth-child(3) {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 152px;
+}
+.moreStocks {
+  color: var(--brand);
+  padding: 13px;
+  width: 100%;
+  background: #f7f7fd;
+  border-radius: 8px;
+}
+.pulseDepth {
+  position: fixed;
+  inset: 0;
+  background: #18223961;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+}
+.pulseDepth .panel {
+  width: min(94vw, 410px);
+}
+.bookGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.3fr;
+  gap: 9px 6px;
+  font-size: 13px;
+  text-align: right;
+  margin-top: 18px;
+}
+.bookGrid div {
+  display: contents;
+}
+.bookGrid > *:first-child,
+.bookGrid div span:first-child {
+  text-align: left;
+}
+@media (min-width: 931px) {
+  .bar nav {
+    gap: clamp(12px, 1.9vw, 32px);
+  }
+}
+@media (max-width: 1120px) {
+  .sectorTiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pulse .panel {
+    padding: 18px;
+  }
+  .pulseMeta span:last-child,
+  .pulseIndices span {
+    margin-left: 0;
+  }
+}
+@media (max-width: 960px) {
+  .pulseGrid,
+  .pulseGrid.reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pulseGauge {
+    margin: 13px 8%;
+    gap: 15%;
+  }
+  .pulseIndices {
+    gap: 9px 16px;
+  }
+}
+@media (max-width: 720px) {
+  .bar nav {
+    overflow-x: auto;
+    justify-content: space-between;
+    gap: 3px;
+    scrollbar-width: none;
+  }
+  .bar nav button {
+    font-size: clamp(11px, 3.05vw, 14px);
+    flex-shrink: 0;
+  }
+  .bar nav button svg {
+    display: none;
+  }
+  .pulse {
+    gap: 12px;
+  }
+  .pulseGrid {
+    gap: 12px;
+  }
+  .pulse h2 {
+    font-size: 16px;
+  }
+  .sectorTiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sectorTiles button {
+    padding: 10px;
+  }
+  .pulse .panel {
+    padding: 15px;
+  }
+  .histogram small {
+    font-size: 10px;
+    white-space: normal;
+    line-height: 1.2;
+    min-height: 26px;
+    overflow-wrap: anywhere;
+  }
+  .pulsePlot > div {
+    font-size: 10px;
+  }
+  .readout {
+    gap: 6px 9px;
+    font-size: 12px;
+  }
+  .pulseIndices {
+    padding: 12px;
+  }
+  .pulseIndices b,
+  .pulseIndices span {
+    width: 100%;
+  }
+  .pulseMeta {
+    gap: 6px 14px;
+  }
+  .pulseMeta span {
+    font-size: 12px;
+  }
+  .pulseTrend .row span {
+    font-size: 12px;
+  }
+  .pulseGauge {
+    margin: 12px 5%;
+  }
+  .pulseMetrics strong {
+    font-size: 16px;
+  }
+  .pulseRank .row label {
+    flex: 1;
+  }
+  .pulseRank input {
+    width: 130px;
+  }
+}
+@media (max-width: 520px) {
+  .sectorTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pulseIndices button {
+    width: 45%;
+    justify-content: flex-start;
+  }
+  .pulseRank .row label {
+    max-width: 52%;
+  }
+  .pulseRank input {
+    min-width: 0;
+    font-size: 12px;
+  }
+  .pulse .dial strong {
+    font-size: 21px;
+  }
+  .pulse .muted {
+    font-size: 12px;
+  }
+  .pulse .pulseDepth .panel {
+    max-height: 95vh;
+    overflow: auto;
+  }
+}
+
+.sectorControls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.sectorControls select {
+  font-size: 13px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  color: #46516a;
+  border-radius: 7px;
+  background: white;
+}
+.pulseMeta span b {
+  margin-right: 5px;
+}
+.pulse .pulseCaption {
+  word-spacing: 2px;
+}
+
+.universeNav,
+.scoreMain > div,
+.exchangeBar,
+.scoreItems,
+.exchangeRow {
+  display: flex;
+  align-items: center;
+}
+.universeNav {
+  margin-bottom: 16px;
+  gap: 14px;
+  color: #69728b;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.universeNav .segments {
+  background: #e8eaf4;
+}
+.scoreItems {
+  gap: 18px;
+  justify-content: space-between;
+}
+.scoreItems > div {
+  min-width: 0;
+  flex: 1;
+}
+.scoreItems strong {
+  display: block;
+  font-size: 23px;
+  margin: 4px 0;
+  color: #232941;
+}
+.scoreItems span,
+.scoreItems small {
+  display: block;
+  color: #68738c;
+  font-size: 13px;
+}
+.scoreItems small {
+  font-size: 12px;
+}
+.scoreItems .scoreMain {
+  flex: 1.2;
+}
+.scoreMain > div {
+  gap: 6px;
+  color: #777e93;
+}
+.scoreMain strong {
+  color: var(--brand);
+  font-size: 30px;
+  margin: 0;
+}
+.scoreMain b {
+  font-size: 13px;
+  color: #6041ca;
+  background: #f2efff;
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.scoreScale {
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #19ae81, #ced6e4 50%, #ed5267);
+  margin: 5px 22px 4px 0;
+  position: relative;
+}
+.scoreScale i {
+  position: absolute;
+  width: 4px;
+  height: 12px;
+  box-shadow: 0 0 0 2px white;
+  background: #253156;
+  transform: translateX(-2px);
+  border-radius: 4px;
+}
+.scorePanel details {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: 14px;
+}
+.scorePanel details p {
+  margin-bottom: 0;
+  line-height: 1.8;
+}
+.exchangeRow {
+  margin-top: 23px;
+  gap: 20px;
+}
+.exchangeRow > div {
+  flex: 1;
+  font-size: 13px;
+}
+.exchangeRow > b:last-child {
+  text-align: right;
+  min-width: 66px;
+}
+.exchangeBar {
+  justify-content: space-between;
+  background: #d6dce8;
+  height: 9px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.exchangeBar i {
+  height: 100%;
+  background: #ef5260;
+}
+.exchangeBar i + i {
+  background: #17ae87;
+}
+.marketCoverage p {
+  margin: 27px 0 0;
+}
+@media (max-width: 980px) {
+  .scoreItems {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 610px) {
+  .scoreItems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 8px;
+  }
+  .scoreItems .scoreMain {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 15px;
+  }
+  .scoreScale {
+    width: 100%;
+    margin-right: 0;
+  }
+  .scoreItems strong {
+    font-size: 20px;
+  }
+  .scoreMain strong {
+    font-size: 26px;
+  }
+  .universeNav {
+    gap: 7px;
+  }
+  .scoreItems small {
+    font-size: 11px;
+  }
+  .exchangeRow {
+    gap: 10px;
+  }
+  .exchangeRow > b:last-child {
+    min-width: 54px;
+  }
+}
+
+.pulseSkipped {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 8px;
+}
+.pulseLink:hover {
+  text-decoration: underline;
+}

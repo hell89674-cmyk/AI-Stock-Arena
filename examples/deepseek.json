@@ -1,0 +1,12 @@
+{
+  "model": "DeepSeek",
+  "decided_at": "2026-09-10T18:00:00+08:00",
+  "orders": [
+    {
+      "symbol": "600276",
+      "side": "BUY",
+      "quantity": 100,
+      "reason": "小仓位增加医药行业敞口"
+    }
+  ]
+}

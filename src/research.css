@@ -1,0 +1,149 @@
+.study,
+.studyGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.studyGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.studyHead,
+.studyHead > div,
+.studyTitle,
+.studyTags,
+.studyStats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studyHead select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px;
+  background: #fafbff;
+  color: inherit;
+  max-width: 100%;
+}
+.studyHead > div {
+  gap: 6px;
+}
+.studyHead button:last-child.btn {
+  margin-left: auto;
+}
+.studyTitle {
+  margin-top: 24px;
+}
+.study h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.studyTitle span,
+.studyTags span {
+  font-size: 12px;
+  color: var(--brand);
+  background: #f2f0ff;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.studyTags {
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.study p {
+  line-height: 1.8;
+  color: #545f78;
+  margin: 12px 0;
+}
+.study small {
+  display: block;
+  color: #717991;
+  font-size: 12px;
+  margin-top: 7px;
+  line-height: 1.6;
+}
+.studyTitle small {
+  margin: 0 0 0 auto;
+}
+.studyTable {
+  overflow: auto;
+}
+.studyTable table {
+  width: 100%;
+  white-space: nowrap;
+}
+.studyTable th,
+.studyTable td {
+  padding: 13px 12px;
+  text-align: right;
+}
+.studyTable tr > *:first-child {
+  text-align: left;
+}
+.studyStats {
+  margin: 18px 0;
+  gap: 24px;
+  color: #59627b;
+  font-size: 13px;
+}
+.studyStats b {
+  display: block;
+  font-size: 20px;
+  color: #19223b;
+  margin-top: 5px;
+}
+.study article {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.study article:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.study a {
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.6;
+}
+.study a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.bar nav {
+  gap: clamp(10px, 1.5vw, 26px);
+}
+@media (min-width: 931px) and (max-width: 1180px) {
+  .bar nav button svg {
+    display: none;
+  }
+  .bar nav button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 790px) {
+  .studyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study .panel {
+    padding: 16px;
+  }
+  .bar nav {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .bar nav button {
+    flex-shrink: 0;
+  }
+  .studyTitle small {
+    margin-left: 0;
+  }
+  .studyStats {
+    gap: 14px;
+  }
+  .studyStats b {
+    font-size: 16px;
+  }
+}

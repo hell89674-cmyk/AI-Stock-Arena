@@ -1,0 +1,166 @@
+.kLink {
+  color: var(--brand);
+  font-weight: 600;
+  gap: 5px;
+}
+.kLink:hover {
+  text-decoration: underline;
+}
+.kDialog {
+  width: min(930px, 96vw);
+  max-width: none;
+  max-height: 93dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+  box-shadow: 0 20px 90px #18264730;
+}
+.kDialog::backdrop {
+  background: #16213c66;
+}
+.kDialog article {
+  padding: 24px;
+}
+.kTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.kTitle small,
+.kSource {
+  color: var(--gray);
+  font-size: 12px;
+  font-weight: 400;
+}
+.kTitle button {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: #f5f6fa;
+}
+.kDialog .segments {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+}
+.kDialog .segments button {
+  white-space: nowrap;
+}
+.kRead,
+.kLines,
+.kSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 13px;
+}
+.kRead {
+  margin: 18px 0 7px;
+}
+.kLines {
+  font-weight: 500;
+  font-size: 12px;
+}
+.kGraph svg {
+  width: 100%;
+  display: block;
+  margin: 8px 0 14px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.kGraph svg text {
+  font-size: 11px;
+  fill: #788298;
+}
+.kMetrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #f5f7fb;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 12px;
+  color: #768198;
+}
+.kMetrics b {
+  color: #253350;
+  display: block;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.kSource {
+  margin-top: 12px;
+}
+.kSummary {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.kSummary strong {
+  width: 100%;
+  color: var(--brand);
+}
+@media (max-width: 700px) {
+  .kDialog article {
+    padding: 15px;
+  }
+  .kDialog .segments {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .kDialog .segments button {
+    padding: 5px 2px;
+    flex: 1;
+  }
+  .kRead,
+  .kLines {
+    gap: 4px 10px;
+    font-size: 12px;
+  }
+  .kRead strong {
+    width: 100%;
+  }
+  .kMetrics {
+    padding: 12px;
+    gap: 10px;
+  }
+  .kMetrics b {
+    font-size: 12px;
+  }
+  .kSource {
+    font-size: 11px;
+  }
+}
+
+.toolQuery {
+  margin: 8px 0;
+  background: #f6f7fc;
+  border-radius: 10px;
+  padding: 9px 13px;
+}
+.toolQuery summary {
+  font-weight: 600;
+  color: var(--brand);
+}
+.toolPeriods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.toolPeriods > div {
+  font-size: 13px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.kNotice {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #87500a;
+}

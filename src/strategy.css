@@ -1,0 +1,227 @@
+.strategyNav,
+.strategyHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.strategyNav {
+  margin-bottom: 16px;
+}
+.strategyPage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.strategyPage .panel {
+  min-width: 0;
+}
+.cycleTabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f3f4f9;
+}
+.cyclePicker {
+  display: none;
+}
+.cycleTabs button {
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.cycleTabs button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: 0 1px 4px #19203912;
+}
+.holdingPlans .caseBody {
+  overflow-wrap: anywhere;
+}
+.holdingPlans p b,
+.cycleMetrics b {
+  color: #232e48;
+}
+.cycleMetrics {
+  display: flex;
+  gap: 14px 32px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+  font-size: 12px;
+  color: #66708a;
+}
+.cycleMetrics b {
+  display: block;
+  font-size: 16px;
+  margin-top: 3px;
+}
+.cycleAuth {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f0f7f6;
+  color: #16605a;
+  font-size: 13px;
+  padding: 10px 12px;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.reviewDue {
+  color: #975209;
+}
+.strategyPage h2,
+.strategyPage h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.strategyHeader h2 {
+  margin-right: auto;
+}
+.strategyHeader span,
+.strategyPage p,
+.strategyPage small {
+  color: #66708a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.strategyPage p {
+  margin: 10px 0;
+}
+.strategyPage select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  background: #fff;
+  color: inherit;
+  max-width: 100%;
+}
+.strategyStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  color: #626b82;
+  font-size: 13px;
+}
+.strategyStats b {
+  display: block;
+  font-size: 23px;
+  color: #1b2440;
+  padding: 6px 0;
+}
+.strategyTable {
+  overflow: auto;
+}
+.strategyTable table {
+  width: 100%;
+  white-space: nowrap;
+  min-width: 0;
+}
+.strategyTable td,
+.strategyTable th {
+  text-align: right;
+  padding: 12px 9px;
+}
+.strategyTable td:first-child,
+.strategyTable th:first-child {
+  text-align: left;
+}
+.strategyTable button,
+.strategyPage summary {
+  font-weight: 600;
+  color: var(--brand);
+  cursor: pointer;
+}
+.strategyPage details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.strategyPage summary {
+  line-height: 1.65;
+}
+.strategyCases,
+.evidence {
+  display: grid;
+  grid-template-columns: minmax(225px, 28%) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 18px;
+}
+.evidence {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.caseList {
+  position: relative;
+  overflow: auto;
+  max-height: 406px;
+  scrollbar-width: thin;
+}
+.caseList button {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.caseList small {
+  width: 100%;
+  margin-top: 5px;
+}
+.caseList button:hover,
+.caseList button[aria-pressed="true"] {
+  background: #f2f0ff;
+  color: var(--brand);
+  border-radius: 10px;
+}
+.caseBody {
+  min-width: 0;
+}
+.caseBody article {
+  margin-top: 16px;
+  border-left: 3px solid #ded7ff;
+  padding: 0 12px;
+}
+.caseBody article p {
+  margin: 4px 0;
+}
+#evaluation {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 790px) {
+  .holdingPlans .caseList {
+    display: none;
+  }
+  .holdingPlans .cyclePicker {
+    display: block;
+    width: 100%;
+  }
+  .strategyCases,
+  .evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caseList {
+    max-height: 190px;
+  }
+  .strategyStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strategyStats b {
+    font-size: 18px;
+  }
+  .strategyPage .panel {
+    padding: 15px;
+  }
+  .strategyHeader h2 {
+    width: 100%;
+  }
+  .strategyPage select {
+    font-size: 13px;
+  }
+}

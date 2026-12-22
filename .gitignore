@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.deps/
+.venv/
+__pycache__/
+data/
+*.log
+.check/
+.ruff_cache/
+.env
+.env.*
+*.dpapi
